@@ -1,0 +1,25 @@
+name = "stop-the-fight-api"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# 允許呼叫這個後端的網頁來源，例如 "https://你的帳號.github.io"。"*" 代表全部允許。
+ALLOWED_ORIGIN = "*"
+
+# 模型供應商："gemini" 或 "claude"。
+PROVIDER = "gemini"
+
+# Gemini：依序嘗試，前一個忙碌或出錯時自動換下一個。
+# 順序依實測的穩定度與速度排列；免費額度用完的模型會被自動跳過。
+GEMINI_JUDGE_MODELS = "gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-2.5-flash,gemini-2.5-flash-lite"
+GEMINI_PARTNER_MODELS = "gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-2.5-flash,gemini-2.5-flash-lite"
+
+# Claude：評分與扮演對方用的模型。想省錢可以把 JUDGE_MODEL 改成 "claude-haiku-5-5"。
+JUDGE_MODEL = "claude-opus-5-5"
+PARTNER_MODEL = "claude-opus-5-5"
+
+# API 金鑰不要寫在這裡。部署時用：
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put ANTHROPIC_API_KEY   （改用 Claude 時）
+# 本機測試時寫在 server/.dev.vars（已被 .gitignore 排除）。

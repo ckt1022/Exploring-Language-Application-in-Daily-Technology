@@ -1,0 +1,40 @@
+{
+  "startHarmony": 50,
+  "minHarmony": 0,
+  "maxHarmony": 100,
+  "endings": {
+    "good": {
+      "min": 60,
+      "label": "和好結局",
+      "emoji": "🟢",
+      "desc": "你成功讓對話降溫，兩個人和好了。"
+    },
+    "cold": {
+      "min": 40,
+      "label": "冷戰結局",
+      "emoji": "🟡",
+      "desc": "沒有吵起來，但心裡還有疙瘩。"
+    },
+    "fight": {
+      "min": -999,
+      "label": "吵架結局",
+      "emoji": "🔴",
+      "desc": "對話失控，吵起來了。"
+    }
+  },
+  "dangerHarmony": 30,
+  "story": {
+    "chapter1Levels": 2,
+    "chapter2Levels": 3,
+    "hearts": 3
+  },
+  "free": {
+    "maxTurns": 5,
+    "goodLine": 65,
+    "fightLine": 35,
+    "dangerLine": 45,
+    "maxMessageLength": 120,
+    "maxCallsPerGame": 12
+  },
+  "apiBase": "http://localhost:8787"
+}

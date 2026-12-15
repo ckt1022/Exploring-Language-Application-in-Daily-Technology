@@ -1,0 +1,10 @@
+server/node_modules/
+server/.dev.vars
+server/.wrangler/
+tools/results/
+__pycache__/
+.dev.vars
+.env
+# 專題計畫與 PDF 報告不公開
+*.pdf
+專題計畫.md

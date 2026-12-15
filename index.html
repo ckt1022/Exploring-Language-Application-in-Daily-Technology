@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>別吵了！</title>
+  <meta name="description" content="對方正在生氣，用你自己的話讓對方消氣">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app" class="phone">
+
+    <!-- 首頁：選關 -->
+    <section id="screen-home" class="screen active" aria-labelledby="home-title">
+      <div class="home-body">
+        <div class="hero">
+          <h1 id="home-title">別吵了！</h1>
+          <p class="tagline">你惹另一半生氣了。<br>用自己的話，在五回合內讓對方消氣。</p>
+        </div>
+        <div id="ai-status" class="ai-status" role="status">正在檢查 AI 連線…</div>
+        <details class="howto">
+          <summary>怎麼玩？</summary>
+          <ul>
+            <li>你是要減少衝突的一方，對方是比較生氣的一方，由 AI 扮演。</li>
+            <li>自己打字回話。AI 會依對方聽到的感受評分：+10、+5、0、-5、-10。</li>
+            <li>和諧值從 50 開始。<strong>超過 65</strong> 就和好，<strong>低於 35</strong> 就吵起來，都會立刻結束。</li>
+            <li>五回合後還在 35 到 65 之間，就是冷戰。</li>
+            <li>卡住時按 💡 看提示，每關有三個。</li>
+          </ul>
+        </details>
+        <div id="level-list" class="level-list"></div>
+        <p class="content-note">內容提示：劇情含有情侶爭吵情節，改寫自真實對話。</p>
+        <button id="open-settings" class="link-btn">⚙️ AI 後端設定</button>
+      </div>
+    </section>
+
+    <!-- 聊天 -->
+    <section id="screen-chat" class="screen" aria-label="對話">
+      <header class="bar chat-bar">
+        <button id="quit" class="icon-btn" aria-label="離開這一關">‹</button>
+        <div class="who">
+          <span id="mood" class="avatar" aria-hidden="true">😠</span>
+          <div class="who-text">
+            <div class="who-name">另一半 <span id="mood-label" class="mood-label">正在生氣</span></div>
+            <div id="level-title" class="who-sub"></div>
+          </div>
+        </div>
+      </header>
+      <div class="meter" role="group" aria-label="和諧值">
+        <div class="meter-top">
+          <span>和諧值 <strong id="harmony-num">50</strong></span>
+          <span id="round-label" class="round-label"></span>
+        </div>
+        <div class="meter-track">
+          <div id="meter-fill" class="meter-fill"></div>
+          <div id="mark-fight" class="meter-mark danger"></div>
+          <div id="mark-good" class="meter-mark good"></div>
+          <div id="delta" class="delta" aria-hidden="true"></div>
+        </div>
+        <div id="danger-banner" class="danger-banner" hidden></div>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <footer id="chat-footer" class="chat-footer">
+        <form id="chat-form">
+          <div id="hint-box" class="hint-box" hidden></div>
+          <div class="free-row">
+            <button type="button" id="hint-btn" class="hint-btn" aria-label="看提示">💡</button>
+            <textarea id="chat-input" rows="1" aria-label="你的回覆" placeholder="輸入你的回覆…"></textarea>
+            <button type="submit" id="send-btn" class="send-btn" aria-label="送出">➤</button>
+          </div>
+          <div id="count" class="free-status"></div>
+        </form>
+      </footer>
+    </section>
+
+    <!-- 復盤 -->
+    <section id="screen-review" class="screen" aria-labelledby="review-title">
+      <header class="bar"><h2 id="review-title">復盤</h2></header>
+      <div id="review-body" class="review-body"></div>
+      <div class="review-buttons">
+        <button id="again" class="btn">再玩一次</button>
+        <button id="next" class="btn primary">下一關</button>
+        <button id="back-home" class="btn">選關</button>
+      </div>
+    </section>
+
+    <dialog id="settings" class="settings">
+      <form method="dialog">
+        <h2>AI 後端設定</h2>
+        <p>預設連到本機後端，要先用 <code>bash start.sh</code> 啟動。部署到網路後，改成 Cloudflare 給的網址。留空會回到預設值。</p>
+        <label for="api-base">後端網址</label>
+        <input id="api-base" type="url" placeholder="http://localhost:8787">
+        <div class="settings-row">
+          <button type="button" id="api-test" class="btn">測試連線</button>
+          <span id="api-test-result" class="api-test-result" role="status"></span>
+        </div>
+        <div class="settings-row end">
+          <button type="button" class="btn" onclick="this.closest('dialog').close()">取消</button>
+          <button value="save" class="btn primary">儲存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+  </main>
+
+  <script src="js/game-data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
